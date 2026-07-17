@@ -12,3 +12,4 @@ models/*
 !models/.gitkeep
 notebooks/.ipynb_checkpoints
 !models/salary_pipeline.pkl
+!models/stats.json

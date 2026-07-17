@@ -7,3 +7,4 @@ __pycache__/
 .ruff_cache/
 models/*
 !models/salary_pipeline.pkl
+!models/stats.json
