@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Ledger — Salary Classification</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: #0a0c0f;
+                --surface: #111417;
+                --card: #1a1e24;
+                --border: #272c35;
+                --accent: #00d4b8;
+                --accent-hover: #00b89f;
+                --text: #f4f5f7;
+                --text-dim: #9ca3af;
+                --success: #34d399;
+                --warning: #fbbf24;
+                --danger: #f87171;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+                font-family: "Inter", system-ui, sans-serif;
+                min-height: 100vh;
+                display: flex;
+            }
+
+            .sidebar {
+                width: 260px;
+                background: var(--surface);
+                border-right: 1px solid var(--border);
+                padding: 32px 20px;
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                height: 100vh;
+                overflow-y: auto;
+            }
+
+            .logo {
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 28px;
+                font-weight: 600;
+                letter-spacing: -0.04em;
+                color: var(--accent);
+                margin-bottom: 48px;
+                padding-left: 8px;
+            }
+
+            .nav {
+                flex: 1;
+            }
+
+            .nav-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 16px;
+                border-radius: 8px;
+                color: var(--text-dim);
+                text-decoration: none;
+                font-weight: 500;
+                margin-bottom: 4px;
+                transition: all 0.2s ease;
+                cursor: pointer;
+                border: none;
+                background: none;
+                font-size: 15px;
+                width: 100%;
+                font-family: inherit;
+            }
+
+            .nav-item:hover,
+            .nav-item.active {
+                background: var(--card);
+                color: var(--text);
+            }
+
+            .main {
+                flex: 1;
+                margin-left: 260px;
+                padding: 40px 48px;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 40px;
+            }
+
+            .header h1 {
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 32px;
+                font-weight: 600;
+                letter-spacing: -0.03em;
+                margin: 0;
+            }
+
+            .content {
+                display: none;
+            }
+
+            .content.active {
+                display: block;
+            }
+
+            .card {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 32px;
+                margin-bottom: 32px;
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 24px;
+            }
+
+            .form-row {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .form-row label {
+                font-size: 13px;
+                font-weight: 500;
+                color: var(--text-dim);
+                letter-spacing: 0.02em;
+            }
+
+            .form-row input,
+            .form-row select {
+                background: #0f1217;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 14px 16px;
+                color: var(--text);
+                font-size: 15px;
+                transition: all 0.2s ease;
+                font-family: inherit;
+            }
+
+            .form-row input:focus,
+            .form-row select:focus {
+                outline: none;
+                border-color: var(--accent);
+                box-shadow: 0 0 0 3px rgba(0, 212, 184, 0.15);
+            }
+
+            .btn-primary {
+                background: var(--accent);
+                color: #0a0c0f;
+                border: none;
+                border-radius: 8px;
+                padding: 16px 32px;
+                font-weight: 600;
+                font-size: 15px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                width: 100%;
+                margin-top: 16px;
+                font-family: inherit;
+            }
+
+            .btn-primary:hover {
+                background: var(--accent-hover);
+                transform: translateY(-1px);
+            }
+
+            .btn-primary:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            .btn-secondary {
+                background: transparent;
+                color: var(--accent);
+                border: 1px solid var(--accent);
+                border-radius: 8px;
+                padding: 12px 28px;
+                font-weight: 600;
+                font-size: 14px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                font-family: inherit;
+            }
+
+            .btn-secondary:hover {
+                background: rgba(0, 212, 184, 0.1);
+            }
+
+            /* Result Styles */
+            .result-panel {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+
+            .result-main {
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: 40px;
+                text-align: center;
+            }
+
+            .result-label {
+                color: var(--text-dim);
+                font-size: 14px;
+                margin: 0 0 8px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+            }
+
+            .result-band {
+                font-family: "Space Grotesk", sans-serif;
+                font-size: 48px;
+                font-weight: 600;
+                color: var(--success);
+                margin: 12px 0 4px;
+                letter-spacing: -0.04em;
+            }
+
+            .result-range {
+                font-size: 18px;
+                color: var(--text-dim);
+                margin-bottom: 16px;
+            }
+
+            .confidence {
+                font-size: 15px;
+                color: var(--text-dim);
+                margin-bottom: 24px;
+            }
+
+            .bars-container {
+                margin-top: 32px;
+            }
+
+            .bar-row {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin-bottom: 16px;
+                font-size: 14px;
+            }
+
+            .bar-label {
+                width: 110px;
+                text-align: right;
+                color: var(--text-dim);
+                font-weight: 500;
+            }
+
+            .bar-track {
+                flex: 1;
+                height: 8px;
+                background: #272c35;
+                border-radius: 9999px;
+                overflow: hidden;
+            }
+
+            .bar-fill {
+                height: 100%;
+                background: linear-gradient(90deg, var(--accent), #34d399);
+                border-radius: 9999px;
+                transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            }
+
+            .bar-pct {
+                width: 52px;
+                font-weight: 600;
+                color: var(--text);
+            }
+
+            .error-message {
+                background: rgba(248, 113, 113, 0.1);
+                border: 1px solid var(--danger);
+                color: var(--danger);
+                padding: 16px;
+                border-radius: 8px;
+                margin-top: 16px;
+                display: none;
+            }
+
+            .error-message.visible {
+                display: block;
+            }
+
+            /* Band Overview Cards */
+            .band-grid {
+                margin-top: 32px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 20px;
+            }
+
+            .band-card {
+                background: #0f1217;
+                padding: 24px;
+                border-radius: 10px;
+                border: 1px solid var(--border);
+            }
+
+            .band-card strong {
+                display: block;
+                font-size: 15px;
+                margin-bottom: 8px;
+                color: var(--text);
+            }
+
+            .band-card .range {
+                color: var(--accent);
+                font-size: 22px;
+                font-weight: 600;
+                font-family: "Space Grotesk", sans-serif;
+            }
+
+            .band-card .desc {
+                color: var(--text-dim);
+                font-size: 13px;
+                margin-top: 8px;
+            }
+
+            /* History Table */
+            .history-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            .history-table th {
+                text-align: left;
+                padding: 12px 16px;
+                color: var(--text-dim);
+                font-size: 13px;
+                font-weight: 500;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .history-table td {
+                padding: 16px;
+                border-bottom: 1px solid var(--border);
+                font-size: 14px;
+            }
+
+            .history-table td.band-cell {
+                color: var(--success);
+                font-weight: 600;
+            }
+
+            .history-table td.conf-cell {
+                text-align: right;
+                font-weight: 500;
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 48px 20px;
+                color: var(--text-dim);
+            }
+
+            /* Insights */
+            .insight-list {
+                margin-top: 20px;
+                line-height: 1.8;
+                color: var(--text-dim);
+                list-style: none;
+                padding: 0;
+            }
+
+            .insight-list li {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .insight-list li:last-child {
+                border-bottom: none;
+            }
+
+            .insight-bullet {
+                color: var(--accent);
+                font-weight: 600;
+                min-width: 20px;
+            }
+
+            /* Status badge */
+            .status-badge {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-size: 12px;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 0.04em;
+            }
+
+            .status-low {
+                background: rgba(248, 113, 113, 0.15);
+                color: var(--danger);
+            }
+            .status-medium {
+                background: rgba(251, 191, 36, 0.15);
+                color: var(--warning);
+            }
+            .status-high {
+                background: rgba(52, 211, 153, 0.15);
+                color: var(--success);
+            }
+
+            /* Responsive */
+            @media (max-width: 1024px) {
+                .sidebar {
+                    position: relative;
+                    width: 100%;
+                    height: auto;
+                }
+                .main {
+                    margin-left: 0;
+                }
+                .result-panel {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+        <base target="_blank" />
+    </head>
+    <body>
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="logo">ledger</div>
+
+            <div class="nav">
+                <button
+                    onclick="switchSection(0)"
+                    class="nav-item active"
+                    id="nav-0"
+                >
+                    <span style="font-size: 18px">📋</span>
+                    <span>Salary Predictor</span>
+                </button>
+                <button onclick="switchSection(1)" class="nav-item" id="nav-1">
+                    <span style="font-size: 18px">📊</span>
+                    <span>Band Overview</span>
+                </button>
+                <button onclick="switchSection(2)" class="nav-item" id="nav-2">
+                    <span style="font-size: 18px">🕘</span>
+                    <span>Prediction History</span>
+                </button>
+                <button onclick="switchSection(3)" class="nav-item" id="nav-3">
+                    <span style="font-size: 18px">📈</span>
+                    <span>Insights</span>
+                </button>
+            </div>
+
+            <div
+                style="
+                    margin-top: auto;
+                    padding: 20px 16px;
+                    font-size: 13px;
+                    color: var(--text-dim);
+                    border-top: 1px solid var(--border);
+                "
+            >
+                v1.3 • Compensation Intelligence
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main">
+            <!-- SECTION 1: PREDICTOR -->
+            <div id="section-0" class="content active">
+                <div class="header">
+                    <h1>Salary Band Predictor</h1>
+                </div>
+
+                <div class="card">
+                    <form id="predict-form">
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="Age">Age</label>
+                                <input
+                                    type="number"
+                                    id="Age"
+                                    name="Age"
+                                    min="18"
+                                    max="70"
+                                    value="32"
+                                    required
+                                />
+                            </div>
+                            <div class="form-row">
+                                <label for="Department">Department</label>
+                                <select
+                                    id="Department"
+                                    name="Department"
+                                    required
+                                >
+                                    <option value="Engineering">
+                                        Engineering
+                                    </option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="HR">HR</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Product">Product</option>
+                                    <option value="Sales">Sales</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="Job_Title">Job Title</label>
+                                <select
+                                    id="Job_Title"
+                                    name="Job_Title"
+                                    required
+                                >
+                                    <option value="Analyst">Analyst</option>
+                                    <option value="Engineer">Engineer</option>
+                                    <option value="Executive">Executive</option>
+                                    <option value="Intern">Intern</option>
+                                    <option value="Manager">Manager</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="Experience_Years"
+                                    >Years of Experience</label
+                                >
+                                <input
+                                    type="number"
+                                    id="Experience_Years"
+                                    name="Experience_Years"
+                                    min="0"
+                                    max="40"
+                                    value="7"
+                                    required
+                                />
+                            </div>
+                            <div class="form-row">
+                                <label for="Education_Level"
+                                    >Education Level</label
+                                >
+                                <select
+                                    id="Education_Level"
+                                    name="Education_Level"
+                                    required
+                                >
+                                    <option value="Bachelor" selected>
+                                        Bachelor
+                                    </option>
+                                    <option value="Master">Master</option>
+                                    <option value="PhD">PhD</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="Location">Location</label>
+                                <select id="Location" name="Location" required>
+                                    <option value="Austin">Austin</option>
+                                    <option value="Chicago">Chicago</option>
+                                    <option value="New York" selected>
+                                        New York
+                                    </option>
+                                    <option value="San Francisco">
+                                        San Francisco
+                                    </option>
+                                    <option value="Seattle">Seattle</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn-primary"
+                            id="submit-btn"
+                        >
+                            Predict Salary Band
+                        </button>
+                        <div class="error-message" id="error-message"></div>
+                    </form>
+                </div>
+
+                <div class="card" id="result-card" style="display: none">
+                    <div class="result-panel">
+                        <!-- Main Result -->
+                        <div class="result-main">
+                            <p class="result-label">
+                                Predicted Compensation Band
+                            </p>
+                            <p class="result-band" id="result-band">—</p>
+                            <p class="result-range" id="result-range">—</p>
+                            <div class="confidence" id="result-confidence">
+                                Confidence • —%
+                            </div>
+                            <div id="result-badge"></div>
+
+                            <button
+                                onclick="resetForm()"
+                                class="btn-secondary"
+                                style="margin-top: 24px"
+                            >
+                                New Prediction
+                            </button>
+                        </div>
+
+                        <!-- Probability Breakdown -->
+                        <div>
+                            <h3 style="margin-top: 0; font-size: 18px">
+                                Probability Breakdown
+                            </h3>
+                            <div class="bars-container" id="result-bars">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: BAND OVERVIEW -->
+            <div id="section-1" class="content">
+                <div class="header">
+                    <h1>Salary Bands Overview</h1>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-dim)">
+                        Salary band ranges by classification tier (2026 model
+                        data).
+                    </p>
+                    <div class="band-grid">
+                        <div class="band-card">
+                            <strong>Low Band</strong>
+                            <div class="range">$0 – $80k</div>
+                            <div class="desc">
+                                Entry-level and junior positions across all
+                                departments.
+                            </div>
+                        </div>
+                        <div class="band-card">
+                            <strong>Medium Band</strong>
+                            <div class="range">$80k – $140k</div>
+                            <div class="desc">
+                                Mid-level professionals with established
+                                experience.
+                            </div>
+                        </div>
+                        <div class="band-card">
+                            <strong>High Band</strong>
+                            <div class="range">$140k – $200k</div>
+                            <div class="desc">
+                                Senior roles, executives, and high-demand
+                                specialists.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: HISTORY -->
+            <div id="section-2" class="content">
+                <div class="header">
+                    <h1>Prediction History</h1>
+                </div>
+                <div class="card">
+                    <p style="color: var(--text-dim)">
+                        Recent assessments from this session.
+                    </p>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Band</th>
+                                <th style="text-align: right">Confidence</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- JS populated -->
+                        </tbody>
+                    </table>
+                    <div
+                        class="empty-state"
+                        id="history-empty"
+                        style="display: none"
+                    >
+                        No predictions yet. Run your first prediction to see
+                        history here.
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: INSIGHTS -->
+            <div id="section-3" class="content">
+                <div class="header">
+                    <h1>Compensation Insights</h1>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top: 0">How the Model Works</h3>
+                    <ul class="insight-list">
+                        <li>
+                            <span class="insight-bullet">01</span>Trained on
+                            employee data with a LogisticRegression classifier
+                            pipeline.
+                        </li>
+                        <li>
+                            <span class="insight-bullet">02</span>Numeric
+                            features (Age, Experience) are standardized;
+                            categorical features are one-hot encoded.
+                        </li>
+                        <li>
+                            <span class="insight-bullet">03</span>Salary bins:
+                            Low ($0–$80k), Medium ($80k–$140k), High
+                            ($140k–$200k).
+                        </li>
+                        <li>
+                            <span class="insight-bullet">04</span>Gender and
+                            Name are intentionally excluded from training to
+                            prevent bias.
+                        </li>
+                        <li>
+                            <span class="insight-bullet">05</span>Location and
+                            Education Level are strong predictors of
+                            compensation tier.
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3 style="margin-top: 0">Model Performance</h3>
+                    <ul class="insight-list">
+                        <li>
+                            <span class="insight-bullet">▸</span>Validation
+                            accuracy depends on data distribution and split
+                            randomness.
+                        </li>
+                        <li>
+                            <span class="insight-bullet">▸</span>Confidence
+                            score reflects the model's probability for the
+                            predicted class.
+                        </li>
+                        <li>
+                            <span class="insight-bullet">▸</span>All predictions
+                            are made server-side via the
+                            <code>/predict</code> endpoint.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Band mapping for display
+            const BAND_RANGES = {
+                Low: "$0 – $80k",
+                Medium: "$80k – $140k",
+                High: "$140k – $200k",
+            };
+
+            const BAND_BADGES = {
+                Low: '<span class="status-badge status-low">Low Band</span>',
+                Medium: '<span class="status-badge status-medium">Medium Band</span>',
+                High: '<span class="status-badge status-high">High Band</span>',
+            };
+
+            // Section switching
+            function switchSection(n) {
+                document
+                    .querySelectorAll(".content")
+                    .forEach((el) => el.classList.remove("active"));
+                document.getElementById(`section-${n}`).classList.add("active");
+
+                document.querySelectorAll(".nav-item").forEach((el, i) => {
+                    el.classList.toggle("active", i === n);
+                });
+
+                if (n === 2) renderHistory();
+            }
+
+            // Form handling
+            const form = document.getElementById("predict-form");
+            const resultCard = document.getElementById("result-card");
+            const errorMessage = document.getElementById("error-message");
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+
+                const btn = document.getElementById("submit-btn");
+                const originalText = btn.textContent;
+                btn.disabled = true;
+                btn.textContent = "Analyzing...";
+                errorMessage.classList.remove("visible");
+                errorMessage.textContent = "";
+
+                const payload = Object.fromEntries(
+                    new FormData(form).entries(),
+                );
+                payload.Age = parseInt(payload.Age);
+                payload.Experience_Years = parseInt(payload.Experience_Years);
+
+                try {
+                    const response = await fetch("/predict", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload),
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(
+                            data.error || `Server error: ${response.status}`,
+                        );
+                    }
+
+                    // Display results
+                    const band = data.salary_band;
+                    document.getElementById("result-band").textContent = band;
+                    document.getElementById("result-range").textContent =
+                        BAND_RANGES[band] || "";
+                    document.getElementById("result-confidence").innerHTML =
+                        `Confidence • ${(data.confidence * 100).toFixed(1)}%`;
+                    document.getElementById("result-badge").innerHTML =
+                        BAND_BADGES[band] || "";
+
+                    // Probability bars
+                    const barsEl = document.getElementById("result-bars");
+                    barsEl.innerHTML = "";
+
+                    const sorted = Object.entries(data.probabilities).sort(
+                        (a, b) => b[1] - a[1],
+                    );
+
+                    sorted.forEach(([cls, prob]) => {
+                        const div = document.createElement("div");
+                        div.className = "bar-row";
+                        div.innerHTML = `
+                <div class="bar-label">${cls}</div>
+                <div class="bar-track"><div class="bar-fill" style="width: ${prob * 100}%"></div></div>
+                <div class="bar-pct">${(prob * 100).toFixed(1)}%</div>
+            `;
+                        barsEl.appendChild(div);
+                    });
+
+                    resultCard.style.display = "block";
+                    resultCard.scrollIntoView({
+                        behavior: "smooth",
+                        block: "nearest",
+                    });
+
+                    // Save to history
+                    addToHistory(payload, data);
+                } catch (err) {
+                    errorMessage.textContent = err.message;
+                    errorMessage.classList.add("visible");
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = originalText;
+                }
+            });
+
+            function resetForm() {
+                resultCard.style.display = "none";
+                errorMessage.classList.remove("visible");
+                form.reset();
+            }
+
+            // History management
+            function addToHistory(payload, result) {
+                const history = JSON.parse(
+                    localStorage.getItem("ledger_history") || "[]",
+                );
+                history.unshift({
+                    time: new Date().toLocaleTimeString(),
+                    role: payload.Job_Title,
+                    department: payload.Department,
+                    band: result.salary_band,
+                    confidence: result.confidence,
+                });
+                if (history.length > 50) history.pop();
+                localStorage.setItem("ledger_history", JSON.stringify(history));
+            }
+
+            function renderHistory() {
+                const tbody = document.getElementById("history-body");
+                const empty = document.getElementById("history-empty");
+                const history = JSON.parse(
+                    localStorage.getItem("ledger_history") || "[]",
+                );
+
+                if (history.length === 0) {
+                    tbody.innerHTML = "";
+                    empty.style.display = "block";
+                    return;
+                }
+
+                empty.style.display = "none";
+                tbody.innerHTML = history
+                    .map(
+                        (h) => `
+        <tr>
+            <td>${h.time}</td>
+            <td>${h.role}</td>
+            <td>${h.department}</td>
+            <td class="band-cell">${h.band}</td>
+            <td class="conf-cell">${(h.confidence * 100).toFixed(1)}%</td>
+        </tr>
+    `,
+                    )
+                    .join("");
+            }
+
+            // Initialize history view
+            renderHistory();
+        </script>
+    </body>
+</html>

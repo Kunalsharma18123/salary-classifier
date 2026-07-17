@@ -1,0 +1,8 @@
+.venv/
+.git/
+.envrc
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+models/*.pkl
