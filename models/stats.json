@@ -1,0 +1,64 @@
+{
+    "total_employees": 9827,
+    "mean_salary": 113783,
+    "median_salary": 120000,
+    "avg_age": 35,
+    "avg_experience_years": 12.0,
+    "departments": [
+        "Engineering",
+        "Finance",
+        "HR",
+        "Marketing",
+        "Product",
+        "Sales"
+    ],
+    "avg_salary_by_department": {
+        "Engineering": 90680,
+        "Finance": 128260,
+        "HR": 124484,
+        "Marketing": 101734,
+        "Product": 116676,
+        "Sales": 122775
+    },
+    "band_distribution": {
+        "Low": {
+            "count": 3407,
+            "pct": 34.7
+        },
+        "Medium": {
+            "count": 3639,
+            "pct": 37.0
+        },
+        "High": {
+            "count": 2781,
+            "pct": 28.3
+        }
+    },
+    "model_metrics": {
+        "test_accuracy": 0.96,
+        "test_f1_weighted": 0.96,
+        "test_roc_auc_macro": 0.996,
+        "test_rows": 1475
+    },
+    "feature_importance": {
+        "Job_Title": 47.6,
+        "Age": 13.7,
+        "Experience_Years": 12.5,
+        "Education_Level": 10.8,
+        "Department": 10.6,
+        "Location": 4.8
+    },
+    "insights": {
+        "top_location_high_rate": {
+            "location": "San Francisco",
+            "pct": 29.5
+        },
+        "high_rate_by_education": {
+            "Bachelor": 0.0,
+            "Master": 39.3,
+            "PhD": 54.4
+        },
+        "executive_phd_n": 670,
+        "executive_phd_high_rate": 100.0
+    }
+}
