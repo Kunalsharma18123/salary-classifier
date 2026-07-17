@@ -44,7 +44,6 @@
             overflow: hidden;
         }
 
-        /* ═══ SIDEBAR ═══ */
         .sidebar {
             width: 280px;
             min-width: 280px;
@@ -168,7 +167,6 @@
         .nav-badge.blue { background: var(--blue-dim); color: var(--blue); }
         .nav-badge.count { background: var(--accent-dim); color: var(--accent); }
 
-        /* ═══ SIDEBAR WIDGETS ═══ */
         .sidebar-widgets {
             margin-top: auto;
             padding: 0.75rem;
@@ -239,18 +237,10 @@
             margin-top: 1px;
         }
 
-        .widget-change {
-            font-size: 0.68rem;
-            font-weight: 600;
-        }
-
-        .widget-change.up { color: var(--success); }
-        .widget-change.down { color: var(--danger); }
-
         .mini-bars {
             display: flex;
             align-items: flex-end;
-            gap: 2px;
+            gap: 3px;
             height: 28px;
             margin-top: 0.5rem;
         }
@@ -259,7 +249,6 @@
             flex: 1;
             border-radius: 2px 2px 0 0;
             background: rgba(0, 212, 184, 0.25);
-            transition: height 0.4s ease;
         }
 
         .mini-bar.active { background: var(--accent); }
@@ -284,7 +273,6 @@
             font-weight: 600;
         }
 
-        /* ═══ MAIN ═══ */
         .main {
             flex: 1;
             overflow-y: auto;
@@ -360,7 +348,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ═══ STAT CARDS ROW ═══ */
         .stats-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -412,12 +399,9 @@
             font-size: 0.65rem;
             font-weight: 600;
             margin-top: 0.3rem;
+            color: var(--text-dim);
         }
 
-        .sc-trend.up { color: var(--success); }
-        .sc-trend.down { color: var(--danger); }
-
-        /* ═══ CARDS ═══ */
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -459,7 +443,6 @@
             color: var(--text-dim);
         }
 
-        /* ═══ FORM ═══ */
         .form-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -599,7 +582,6 @@
 
         .error-message.visible { display: flex; align-items: center; gap: 0.5rem; }
 
-        /* ═══ RESULT ═══ */
         .result-layout {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -673,7 +655,6 @@
         .status-badge.medium { background: var(--warning-dim); color: var(--warning); }
         .status-badge.high { background: var(--success-dim); color: var(--success); }
 
-        /* Probability Bars */
         .prob-section h3 {
             font-size: 0.95rem;
             font-weight: 700;
@@ -725,7 +706,6 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* ═══ BAND OVERVIEW ═══ */
         .band-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -805,7 +785,6 @@
             color: var(--accent);
         }
 
-        /* ═══ HISTORY TABLE ═══ */
         .history-table {
             width: 100%;
             border-collapse: collapse;
@@ -869,7 +848,6 @@
             font-size: 0.88rem;
         }
 
-        /* ═══ INSIGHTS ═══ */
         .insight-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -984,7 +962,6 @@
             border-radius: 2px;
         }
 
-        /* Distribution visual */
         .dist-row {
             display: flex;
             align-items: center;
@@ -1034,13 +1011,11 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Scrollbar */
         ::-webkit-scrollbar { width: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
         .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); }
 
-        /* Responsive */
         @media (max-width: 1024px) {
             .sidebar { display: none; }
             .main-inner { padding: 1.25rem; }
@@ -1060,7 +1035,7 @@
             <div class="brand">
                 <div class="brand-icon"><i class="fa-solid fa-chart-column"></i></div>
                 <div class="brand-text">
-                    <div class="logo">ledger</div>
+                    <div class="logo">Salary Classifier</div>
                     <div class="logo-sub">Compensation Intelligence</div>
                 </div>
             </div>
@@ -1069,7 +1044,7 @@
         <div class="nav-label">Main</div>
         <div class="nav-menu">
             <button onclick="switchSection(0)" class="nav-item active" id="nav-0">
-                <i class="fa-solid fa-calculator"></i> Salary Predictor
+                <i class="fa-solid fa-calculator"></i> Salary Classifier
             </button>
             <button onclick="switchSection(1)" class="nav-item" id="nav-1">
                 <i class="fa-solid fa-layer-group"></i> Band Overview
@@ -1104,11 +1079,10 @@
 
             <div class="widget">
                 <div class="widget-head">
-                    <span>Market Median Salary</span>
-                    <div class="live-indicator">Live</div>
+                    <span>Median Salary (dataset)</span>
                 </div>
-                <div class="widget-big" id="marketSalary">$95,400</div>
-                <div class="widget-change up" id="marketChange">▲ 3.2% YoY</div>
+                <div class="widget-big">${{ "{:,}".format(stats.median_salary) }}</div>
+                <div class="widget-small">Mean: ${{ "{:,}".format(stats.mean_salary) }} · n={{ "{:,}".format(stats.total_employees) }}</div>
                 <div class="mini-bars" id="miniBars"></div>
             </div>
 
@@ -1120,7 +1094,7 @@
                     <div class="session-dot"></div>
                     <span class="session-text">Online — Ready</span>
                 </div>
-                <div class="widget-small" style="margin-top:4px;">Latency: <span id="latencyVal">~12ms</span></div>
+                <div class="widget-small" style="margin-top:4px;">Test accuracy: {{ (stats.model_metrics.test_accuracy * 100)|round(1) }}%</div>
             </div>
         </div>
     </div>
@@ -1133,7 +1107,7 @@
             <div id="section-0" class="content active">
                 <div class="page-header">
                     <div>
-                        <h1>Salary Band Predictor</h1>
+                        <h1>Salary Classifier</h1>
                         <p class="subtitle">Enter employee details for an ML-powered compensation classification</p>
                     </div>
                     <div class="header-chips">
@@ -1145,27 +1119,27 @@
                 <div class="stats-row">
                     <div class="stat-card">
                         <div class="sc-icon teal"><i class="fa-solid fa-users"></i></div>
-                        <div class="sc-label">Total Employees Trained</div>
-                        <div class="sc-value" id="statEmployees">12,480</div>
-                        <div class="sc-trend up">▲ Dataset v2.1</div>
+                        <div class="sc-label">Total Employees (dataset)</div>
+                        <div class="sc-value">{{ "{:,}".format(stats.total_employees) }}</div>
+                        <div class="sc-trend">Rows used after cleaning</div>
                     </div>
                     <div class="stat-card">
                         <div class="sc-icon purple"><i class="fa-solid fa-building"></i></div>
                         <div class="sc-label">Departments</div>
-                        <div class="sc-value">6</div>
-                        <div class="sc-trend up">All active</div>
+                        <div class="sc-value">{{ stats.departments|length }}</div>
+                        <div class="sc-trend">All active</div>
                     </div>
                     <div class="stat-card">
                         <div class="sc-icon amber"><i class="fa-solid fa-graduation-cap"></i></div>
                         <div class="sc-label">Avg. Experience</div>
-                        <div class="sc-value" id="statExp">8.3 yrs</div>
-                        <div class="sc-trend up">▲ 0.4 yrs</div>
+                        <div class="sc-value">{{ stats.avg_experience_years }} yrs</div>
+                        <div class="sc-trend">Avg. age {{ stats.avg_age }}</div>
                     </div>
                     <div class="stat-card">
                         <div class="sc-icon blue"><i class="fa-solid fa-bullseye"></i></div>
-                        <div class="sc-label">Model Accuracy</div>
-                        <div class="sc-value" id="statAcc">87.6%</div>
-                        <div class="sc-trend up">▲ 2.1% improved</div>
+                        <div class="sc-label">Model Accuracy (test)</div>
+                        <div class="sc-value">{{ (stats.model_metrics.test_accuracy * 100)|round(1) }}%</div>
+                        <div class="sc-trend">F1: {{ (stats.model_metrics.test_f1_weighted * 100)|round(1) }}%</div>
                     </div>
                 </div>
 
@@ -1187,22 +1161,17 @@
                             <div class="form-row">
                                 <label><i class="fa-solid fa-building-columns"></i> Department</label>
                                 <select id="Department" name="Department" required>
-                                    <option value="Engineering">Engineering</option>
-                                    <option value="Finance">Finance</option>
-                                    <option value="HR">HR</option>
-                                    <option value="Marketing">Marketing</option>
-                                    <option value="Product">Product</option>
-                                    <option value="Sales">Sales</option>
+                                    {% for d in departments %}
+                                    <option value="{{ d }}">{{ d }}</option>
+                                    {% endfor %}
                                 </select>
                             </div>
                             <div class="form-row">
                                 <label><i class="fa-solid fa-briefcase"></i> Job Title</label>
                                 <select id="Job_Title" name="Job_Title" required>
-                                    <option value="Analyst">Analyst</option>
-                                    <option value="Engineer">Engineer</option>
-                                    <option value="Executive">Executive</option>
-                                    <option value="Intern">Intern</option>
-                                    <option value="Manager">Manager</option>
+                                    {% for j in job_titles %}
+                                    <option value="{{ j }}">{{ j }}</option>
+                                    {% endfor %}
                                 </select>
                             </div>
                             <div class="form-row">
@@ -1213,19 +1182,17 @@
                             <div class="form-row">
                                 <label><i class="fa-solid fa-graduation-cap"></i> Education Level</label>
                                 <select id="Education_Level" name="Education_Level" required>
-                                    <option value="Bachelor" selected>Bachelor</option>
-                                    <option value="Master">Master</option>
-                                    <option value="PhD">PhD</option>
+                                    {% for e in education_levels %}
+                                    <option value="{{ e }}" {% if e == "Bachelor" %}selected{% endif %}>{{ e }}</option>
+                                    {% endfor %}
                                 </select>
                             </div>
                             <div class="form-row">
                                 <label><i class="fa-solid fa-location-dot"></i> Location</label>
                                 <select id="Location" name="Location" required>
-                                    <option value="Austin">Austin</option>
-                                    <option value="Chicago">Chicago</option>
-                                    <option value="New York" selected>New York</option>
-                                    <option value="San Francisco">San Francisco</option>
-                                    <option value="Seattle">Seattle</option>
+                                    {% for l in locations %}
+                                    <option value="{{ l }}" {% if l == "New York" %}selected{% endif %}>{{ l }}</option>
+                                    {% endfor %}
                                 </select>
                             </div>
                         </div>
@@ -1272,7 +1239,7 @@
                 <div class="page-header">
                     <div>
                         <h1>Salary Bands Overview</h1>
-                        <p class="subtitle">Classification tiers and compensation ranges (2026 model data)</p>
+                        <p class="subtitle">Classification tiers and compensation ranges, computed from the training dataset</p>
                     </div>
                 </div>
 
@@ -1284,8 +1251,8 @@
                         <div class="bc-desc">Entry-level and junior positions across all departments.</div>
                         <div class="bc-features">
                             <div class="bc-feature"><i class="fa-solid fa-circle"></i> Interns & early-career</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> 0–3 years experience</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Bachelor's typical</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Lower years of experience</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> {{ stats.band_distribution.Low.count }} employees ({{ stats.band_distribution.Low.pct }}%)</div>
                         </div>
                     </div>
                     <div class="band-card">
@@ -1295,8 +1262,8 @@
                         <div class="bc-desc">Mid-level professionals with established experience.</div>
                         <div class="bc-features">
                             <div class="bc-feature"><i class="fa-solid fa-circle"></i> Analysts & Engineers</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> 3–10 years experience</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Bachelor's / Master's</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Mid-range experience</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> {{ stats.band_distribution.Medium.count }} employees ({{ stats.band_distribution.Medium.pct }}%)</div>
                         </div>
                     </div>
                     <div class="band-card">
@@ -1306,8 +1273,8 @@
                         <div class="bc-desc">Senior roles, executives, and high-demand specialists.</div>
                         <div class="bc-features">
                             <div class="bc-feature"><i class="fa-solid fa-circle"></i> Managers & Executives</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> 10+ years experience</div>
-                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Master's / PhD</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> Highest years of experience</div>
+                            <div class="bc-feature"><i class="fa-solid fa-circle"></i> {{ stats.band_distribution.High.count }} employees ({{ stats.band_distribution.High.pct }}%)</div>
                         </div>
                     </div>
                 </div>
@@ -1317,24 +1284,24 @@
                         <div class="card-head-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
                         <div>
                             <h2>Training Data Distribution</h2>
-                            <p>Band distribution across the training dataset</p>
+                            <p>Actual band distribution across all {{ "{:,}".format(stats.total_employees) }} rows used to train the model</p>
                         </div>
                     </div>
                     <div id="distChart">
                         <div class="dist-row">
                             <div class="dist-label">Low</div>
-                            <div class="dist-bar-track"><div class="dist-bar-fill low" style="width:35%">35%</div></div>
-                            <div class="dist-count">4,368</div>
+                            <div class="dist-bar-track"><div class="dist-bar-fill low" style="width:{{ stats.band_distribution.Low.pct }}%">{{ stats.band_distribution.Low.pct }}%</div></div>
+                            <div class="dist-count">{{ "{:,}".format(stats.band_distribution.Low.count) }}</div>
                         </div>
                         <div class="dist-row">
                             <div class="dist-label">Medium</div>
-                            <div class="dist-bar-track"><div class="dist-bar-fill medium" style="width:42%">42%</div></div>
-                            <div class="dist-count">5,242</div>
+                            <div class="dist-bar-track"><div class="dist-bar-fill medium" style="width:{{ stats.band_distribution.Medium.pct }}%">{{ stats.band_distribution.Medium.pct }}%</div></div>
+                            <div class="dist-count">{{ "{:,}".format(stats.band_distribution.Medium.count) }}</div>
                         </div>
                         <div class="dist-row">
                             <div class="dist-label">High</div>
-                            <div class="dist-bar-track"><div class="dist-bar-fill high" style="width:23%">23%</div></div>
-                            <div class="dist-count">2,870</div>
+                            <div class="dist-bar-track"><div class="dist-bar-fill high" style="width:{{ stats.band_distribution.High.pct }}%">{{ stats.band_distribution.High.pct }}%</div></div>
+                            <div class="dist-count">{{ "{:,}".format(stats.band_distribution.High.count) }}</div>
                         </div>
                     </div>
                 </div>
@@ -1345,7 +1312,7 @@
                 <div class="page-header">
                     <div>
                         <h1>Prediction History</h1>
-                        <p class="subtitle">Recent assessments from this session</p>
+                        <p class="subtitle">Recent assessments from this session (stored locally in your browser)</p>
                     </div>
                     <div class="header-chips">
                         <button class="btn-secondary" onclick="clearHistory()" style="padding:0.45rem 0.85rem;font-size:0.75rem;">
@@ -1381,7 +1348,7 @@
                 <div class="page-header">
                     <div>
                         <h1>Compensation Insights</h1>
-                        <p class="subtitle">Model architecture, performance, and methodology</p>
+                        <p class="subtitle">Model architecture, real evaluation metrics, and methodology</p>
                     </div>
                 </div>
 
@@ -1390,24 +1357,24 @@
                         <div class="card-head-icon blue"><i class="fa-solid fa-gauge-high"></i></div>
                         <div>
                             <h2>Model Performance</h2>
-                            <p>Evaluation metrics on test split</p>
+                            <p>Evaluation metrics on held-out test split ({{ stats.model_metrics.test_rows }} rows)</p>
                         </div>
                     </div>
                     <div class="perf-grid">
                         <div class="perf-tile">
-                            <div class="pv teal">87.6%</div>
+                            <div class="pv teal">{{ (stats.model_metrics.test_accuracy * 100)|round(1) }}%</div>
                             <div class="pl">Accuracy</div>
-                            <div class="pbar"><div class="pbar-fill" style="width:87.6%;background:linear-gradient(90deg,var(--accent),#34d399);"></div></div>
+                            <div class="pbar"><div class="pbar-fill" style="width:{{ (stats.model_metrics.test_accuracy * 100)|round(1) }}%;background:linear-gradient(90deg,var(--accent),#34d399);"></div></div>
                         </div>
                         <div class="perf-tile">
-                            <div class="pv amber">0.86</div>
+                            <div class="pv amber">{{ stats.model_metrics.test_f1_weighted }}</div>
                             <div class="pl">F1 Score (Weighted)</div>
-                            <div class="pbar"><div class="pbar-fill" style="width:86%;background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div></div>
+                            <div class="pbar"><div class="pbar-fill" style="width:{{ (stats.model_metrics.test_f1_weighted * 100)|round(1) }}%;background:linear-gradient(90deg,#fbbf24,#f59e0b);"></div></div>
                         </div>
                         <div class="perf-tile">
-                            <div class="pv blue">0.88</div>
+                            <div class="pv blue">{{ stats.model_metrics.test_roc_auc_macro }}</div>
                             <div class="pl">ROC AUC (Macro)</div>
-                            <div class="pbar"><div class="pbar-fill" style="width:88%;background:linear-gradient(90deg,#60a5fa,#3b82f6);"></div></div>
+                            <div class="pbar"><div class="pbar-fill" style="width:{{ (stats.model_metrics.test_roc_auc_macro * 100)|round(1) }}%;background:linear-gradient(90deg,#60a5fa,#3b82f6);"></div></div>
                         </div>
                     </div>
                 </div>
@@ -1422,7 +1389,7 @@
                             </div>
                         </div>
                         <ul class="step-list">
-                            <li><div class="step-num">01</div> Trained on employee data with a <strong>LogisticRegression</strong> classifier pipeline.</li>
+                            <li><div class="step-num">01</div> Trained on {{ "{:,}".format(stats.total_employees) }} real employee records with a <strong>LogisticRegression</strong> classifier pipeline.</li>
                             <li><div class="step-num">02</div> Numeric features (Age, Experience) are standardized via <strong>StandardScaler</strong>.</li>
                             <li><div class="step-num">03</div> Categorical features are transformed with <strong>OneHotEncoder</strong>.</li>
                             <li><div class="step-num">04</div> Salary bins: <strong>Low</strong> ($0–$80k), <strong>Medium</strong> ($80k–$140k), <strong>High</strong> ($140k–$200k).</li>
@@ -1435,7 +1402,7 @@
                             <div class="card-head-icon amber"><i class="fa-solid fa-ranking-star"></i></div>
                             <div>
                                 <h2>Feature Importance</h2>
-                                <p>Relative impact on prediction</p>
+                                <p>Derived from fitted LogisticRegression coefficients</p>
                             </div>
                         </div>
                         <div id="featureImportance" style="margin-top:0.25rem;"></div>
@@ -1446,14 +1413,14 @@
                             <div class="card-head-icon purple"><i class="fa-solid fa-microscope"></i></div>
                             <div>
                                 <h2>Key Findings</h2>
-                                <p>Observations from model analysis</p>
+                                <p>Observations computed directly from the dataset</p>
                             </div>
                         </div>
                         <ul class="step-list">
-                            <li><div class="step-num">▸</div> <strong>Location</strong> and <strong>Education Level</strong> are the strongest predictors of compensation tier.</li>
-                            <li><div class="step-num">▸</div> San Francisco and New York locations correlate strongly with High band classifications.</li>
-                            <li><div class="step-num">▸</div> Confidence score reflects the model's softmax probability for the predicted class.</li>
-                            <li><div class="step-num">▸</div> Executive titles with PhD education achieve 94% High band classification rate.</li>
+                            <li><div class="step-num">▸</div> <strong>Job Title</strong> is the strongest predictor of compensation tier, followed by Age and Experience.</li>
+                            <li><div class="step-num">▸</div> {{ stats.insights.top_location_high_rate.location }} has the highest High-band rate among locations, at {{ stats.insights.top_location_high_rate.pct }}%.</li>
+                            <li><div class="step-num">▸</div> PhD holders land in the High band {{ stats.insights.high_rate_by_education.PhD }}% of the time, vs {{ stats.insights.high_rate_by_education.Master }}% for Master's and {{ stats.insights.high_rate_by_education.Bachelor }}% for Bachelor's.</li>
+                            <li><div class="step-num">▸</div> Executives with a PhD ({{ stats.insights.executive_phd_n }} employees in the dataset) land in the High band {{ stats.insights.executive_phd_high_rate }}% of the time.</li>
                         </ul>
                     </div>
                 </div>
@@ -1494,10 +1461,21 @@ resp = requests.post(<span class="str">"http://localhost:5000/predict"</span>,
                      json=payload)
 data = resp.json()
 
-<span class="kw">print</span>(data[<span class="str">"salary_band"</span>])     <span class="cmt"># "High"</span>
-<span class="kw">print</span>(data[<span class="str">"confidence"</span>])      <span class="cmt"># 0.874</span>
-<span class="kw">print</span>(data[<span class="str">"probabilities"</span>])   <span class="cmt"># {"Low": 0.05, "Medium": 0.076, "High": 0.874}</span></code>
+<span class="kw">print</span>(data[<span class="str">"salary_band"</span>])
+<span class="kw">print</span>(data[<span class="str">"confidence"</span>])
+<span class="kw">print</span>(data[<span class="str">"probabilities"</span>])</code>
                     </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div class="card-head-icon purple"><i class="fa-solid fa-plug"></i></div>
+                        <div>
+                            <h2>GET /stats</h2>
+                            <p>Real dataset and model statistics computed by train.py</p>
+                        </div>
+                    </div>
+                    <p style="color:var(--text-dim);font-size:0.88rem;">Returns the full JSON used to populate this dashboard — dataset totals, band distribution, model metrics, feature importance, and key-finding percentages — all computed from the actual training CSV, nothing hardcoded.</p>
                 </div>
 
                 <div class="insight-grid" style="margin-top:0;">
@@ -1545,7 +1523,9 @@ data = resp.json()
     </div>
 
     <script>
-        // ═══ Band Config ═══
+        // ═══ Real stats injected from the server (computed by src/train.py) ═══
+        const REAL_STATS = {{ stats|tojson }};
+
         const BAND_RANGES = {
             Low: '$0 – $80k',
             Medium: '$80k – $140k',
@@ -1568,7 +1548,7 @@ data = resp.json()
             if (n === 2) renderHistory();
         }
 
-        // ═══ Live Clock ═══
+        // ═══ Live Clock (this is genuinely real-time, not simulated) ═══
         function updateClock() {
             const now = new Date();
             document.getElementById('liveClock').textContent =
@@ -1579,79 +1559,64 @@ data = resp.json()
         setInterval(updateClock, 1000);
         updateClock();
 
-        // ═══ Mini Bars ═══
+        // ═══ Mini Bars — driven by real avg salary per department, not random ═══
         function buildMiniBars() {
             const el = document.getElementById('miniBars');
             el.innerHTML = '';
-            for (let i = 0; i < 16; i++) {
+            const deptSalaries = REAL_STATS.avg_salary_by_department || {};
+            const values = Object.values(deptSalaries);
+            if (values.length === 0) return;
+            const max = Math.max(...values);
+            Object.entries(deptSalaries).forEach(([dept, salary], i) => {
                 const bar = document.createElement('div');
-                bar.className = 'mini-bar' + (i === 15 ? ' active' : '');
-                bar.style.height = (Math.random() * 70 + 30) + '%';
+                bar.className = 'mini-bar' + (i === Object.keys(deptSalaries).length - 1 ? ' active' : '');
+                bar.style.height = Math.max(15, (salary / max) * 100) + '%';
+                bar.title = `${dept}: $${salary.toLocaleString()}`;
                 el.appendChild(bar);
-            }
+            });
         }
         buildMiniBars();
-        setInterval(() => {
-            document.querySelectorAll('.mini-bar').forEach(bar => {
-                bar.style.height = (Math.random() * 70 + 30) + '%';
-            });
-        }, 3500);
 
-        // ═══ Market Salary Update ═══
-        let currentSalary = 95400;
-        setInterval(() => {
-            const delta = (Math.random() - 0.48) * 800;
-            currentSalary += delta;
-            document.getElementById('marketSalary').textContent = '$' + Math.round(currentSalary).toLocaleString();
-            const changeEl = document.getElementById('marketChange');
-            const pct = ((delta / currentSalary) * 100).toFixed(2);
-            if (delta >= 0) {
-                changeEl.className = 'widget-change up';
-                changeEl.textContent = '▲ +$' + Math.abs(Math.round(delta)) + ' (' + Math.abs(pct) + '%)';
-            } else {
-                changeEl.className = 'widget-change down';
-                changeEl.textContent = '▼ -$' + Math.abs(Math.round(delta)) + ' (' + Math.abs(pct) + '%)';
-            }
-        }, 4000);
-
-        // ═══ Latency simulation ═══
-        setInterval(() => {
-            const lat = (Math.random() * 15 + 5).toFixed(0);
-            document.getElementById('latencyVal').textContent = '~' + lat + 'ms';
-        }, 7000);
-
-        // ═══ Feature Importance ═══
-        const featureData = [
-            { name: 'Experience Years', pct: 82, color: 'var(--accent)' },
-            { name: 'Location', pct: 74, color: '#6366f1' },
-            { name: 'Education Level', pct: 68, color: '#f59e0b' },
-            { name: 'Job Title', pct: 61, color: '#60a5fa' },
-            { name: 'Department', pct: 45, color: '#f43f5e' },
-            { name: 'Age', pct: 38, color: '#8b5cf6' }
-        ];
-
+        // ═══ Feature Importance — real coefficients from the fitted model ═══
         function renderFeatureImportance() {
             const el = document.getElementById('featureImportance');
-            el.innerHTML = featureData.map(f => `
+            const colors = {
+                Job_Title: 'var(--accent)',
+                Age: '#8b5cf6',
+                Experience_Years: '#f59e0b',
+                Education_Level: '#60a5fa',
+                Department: '#f43f5e',
+                Location: '#6366f1'
+            };
+            const labels = {
+                Job_Title: 'Job Title',
+                Age: 'Age',
+                Experience_Years: 'Experience Years',
+                Education_Level: 'Education Level',
+                Department: 'Department',
+                Location: 'Location'
+            };
+            const importance = REAL_STATS.feature_importance || {};
+            el.innerHTML = Object.entries(importance).map(([key, pct]) => `
                 <div style="margin-bottom:0.75rem;">
                     <div style="display:flex;justify-content:space-between;margin-bottom:0.3rem;">
-                        <span style="font-size:0.78rem;font-weight:500;color:var(--text-mid);">${f.name}</span>
-                        <span style="font-size:0.78rem;font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace;">${f.pct}%</span>
+                        <span style="font-size:0.78rem;font-weight:500;color:var(--text-mid);">${labels[key] || key}</span>
+                        <span style="font-size:0.78rem;font-weight:700;color:var(--text);font-family:'JetBrains Mono',monospace;">${pct}%</span>
                     </div>
                     <div style="height:7px;background:var(--border);border-radius:4px;overflow:hidden;">
-                        <div style="width:${f.pct}%;height:100%;background:${f.color};border-radius:4px;transition:width 1s ease;"></div>
+                        <div style="width:${pct}%;height:100%;background:${colors[key] || 'var(--accent)'};border-radius:4px;transition:width 1s ease;"></div>
                     </div>
                 </div>
             `).join('');
         }
         renderFeatureImportance();
 
-        // ═══ Randomize Form ═══
+        // ═══ Randomize Form (uses the real category lists rendered server-side) ═══
         function randomizeForm() {
-            const depts = ['Engineering', 'Finance', 'HR', 'Marketing', 'Product', 'Sales'];
-            const titles = ['Analyst', 'Engineer', 'Executive', 'Intern', 'Manager'];
-            const edus = ['Bachelor', 'Master', 'PhD'];
-            const locs = ['Austin', 'Chicago', 'New York', 'San Francisco', 'Seattle'];
+            const depts = {{ departments|tojson }};
+            const titles = {{ job_titles|tojson }};
+            const edus = {{ education_levels|tojson }};
+            const locs = {{ locations|tojson }};
 
             document.getElementById('Age').value = Math.floor(Math.random() * 42) + 22;
             document.getElementById('Experience_Years').value = Math.floor(Math.random() * 25);
@@ -1697,7 +1662,6 @@ data = resp.json()
                 const band = data.salary_band;
                 const cls = BAND_CLASSES[band] || 'medium';
 
-                // Result band
                 const bandEl = document.getElementById('result-band');
                 bandEl.textContent = band;
                 bandEl.className = 'result-band-text ' + cls;
@@ -1708,7 +1672,6 @@ data = resp.json()
                 document.getElementById('result-badge').innerHTML =
                     `<span class="status-badge ${cls}"><i class="fa-solid fa-circle" style="font-size:0.4rem;"></i> ${band} Band</span>`;
 
-                // Probability bars
                 const barsEl = document.getElementById('result-bars');
                 barsEl.innerHTML = '';
                 const sorted = Object.entries(data.probabilities).sort((a, b) => b[1] - a[1]);
@@ -1726,7 +1689,6 @@ data = resp.json()
                 resultCard.style.display = 'block';
                 resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-                // Tracking
                 sessionPredCount++;
                 document.getElementById('sessionPredCount').textContent = sessionPredCount;
                 addToHistory(payload, data);
@@ -1747,7 +1709,7 @@ data = resp.json()
             form.reset();
         }
 
-        // ═══ History ═══
+        // ═══ History (real predictions made in this browser session) ═══
         function addToHistory(payload, result) {
             const history = JSON.parse(localStorage.getItem('ledger_history') || '[]');
             history.unshift({
@@ -1804,12 +1766,6 @@ data = resp.json()
 
         renderHistory();
         updateHistoryBadge();
-
-        // ═══ Subtle stat updates ═══
-        setInterval(() => {
-            const emp = 12480 + Math.floor((Math.random() - 0.5) * 20);
-            document.getElementById('statEmployees').textContent = emp.toLocaleString();
-        }, 9000);
     </script>
 </body>
 </html>
